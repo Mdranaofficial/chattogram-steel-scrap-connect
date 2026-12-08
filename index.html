@@ -1,271 +1,68 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chattogram Steel Scrap Connect</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="theme-color" content="#090d12">
+<meta name="description" content="Chattogram Steel Scrap Connect — connect steel scrap buyers and suppliers in Chattogram, Bangladesh.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Chattogram Steel Scrap Connect | Industrial Marketplace</title>
 <style>
-:root{--g:#0a9d4a;--gd:#067a38;--bg:#0d1210;--card:#161d19;--bd:#26322b;--tx:#eef3ef;--mu:#9bab9f;--rd:#e5484d;--yl:#f5b73b}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
-header{padding:18px 16px 8px;text-align:center}
-header h1{margin:0;font-size:22px;color:var(--g);font-style:italic}
-header p{margin:2px 0 0;color:var(--mu);font-size:13px;letter-spacing:2px}
-nav{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--bd)}
-nav button{flex:0 0 auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:9px 14px;border-radius:999px;font-size:14px}
-nav button.on{background:var(--g);border-color:var(--g);color:#fff}
-main{max-width:760px;margin:0 auto;padding:14px}
-.sec{display:none}.sec.on{display:block}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:12px;overflow:hidden}
-.card .pad{padding:12px 14px}
-.imgs{display:flex;gap:2px;overflow-x:auto;background:#000}
-.imgs img{height:170px;width:auto;max-width:100%;object-fit:cover;flex:0 0 auto}
-.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;font-weight:600}
-.sell{background:#0a9d4a22;color:#3ddc84}.buy{background:#f5b73b22;color:var(--yl)}
-.pending{background:#f5b73b22;color:var(--yl)}.approved{background:#0a9d4a22;color:#3ddc84}.rejected,.sold{background:#e5484d22;color:#ff8a8e}
-h3{margin:6px 0 4px;font-size:17px}
-.meta{color:var(--mu);font-size:13px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;color:#fff;background:var(--g);text-decoration:none;display:inline-block}
-.btn.wa{background:#25d366;color:#04210f}.btn.gray{background:#2a3530}.btn.red{background:var(--rd)}.btn.sm{padding:7px 11px;font-size:13px}
-label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
-input,select,textarea{width:100%;background:#0f1612;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:11px;font-size:15px;font-family:inherit}
-textarea{min-height:80px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.filters input{grid-column:1/-1}
-.msg{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px;display:none}
-.msg.ok{display:block;background:#0a9d4a22;color:#3ddc84}.msg.err{display:block;background:#e5484d22;color:#ff8a8e}
-.empty{text-align:center;color:var(--mu);padding:30px 10px}
-.prev{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.prev img{width:64px;height:64px;object-fit:cover;border-radius:8px}
-.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20}
-.modal.on{display:flex}.modal .box{background:var(--card);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px}
-h2{font-size:18px;margin:4px 0 8px}
-.tabs2{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+:root{--bg:#080c11;--panel:#111923;--line:#263443;--muted:#9eacb9;--white:#f4f7fa;--orange:#ff8a24;--cyan:#36d4dc;--green:#35d39a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#172635 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#080c11eF;backdrop-filter:blur(14px);border-bottom:1px solid #24313e}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#ffb35b,#e45d13);display:grid;place-items:center;color:#111;font-size:22px;box-shadow:0 0 25px #ff8a2444}.brand small{display:block;color:#9eacb9;font-size:10px;letter-spacing:2px}.navlinks{display:flex;gap:24px;color:#c2ccd5;font-size:14px}.navlinks a:hover{color:var(--orange)}.lang{border:1px solid #40505e;background:#111923;color:#fff;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}
+.hero{min-height:610px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:68px 0 58px;overflow:hidden}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 14px var(--green)}h1{font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-3px;margin:22px 0}h1 span{color:var(--orange);text-shadow:0 0 30px #ff8a2430}.lead{max-width:590px;color:#b7c3ce;font-size:17px;line-height:1.75}.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 20px;border-radius:12px;font-weight:900;border:1px solid #354452;transition:.2s}.btn.primary{background:linear-gradient(135deg,#ffad50,#f06b18);border:0;color:#15100b;box-shadow:0 10px 28px #f0781f35}.btn:hover{transform:translateY(-3px)}.btn.secondary{background:#121c26}
+.stage{height:440px;display:grid;place-items:center;perspective:900px;position:relative}.halo{position:absolute;width:330px;height:330px;border-radius:50%;border:1px solid #36d4dc44;box-shadow:0 0 80px #36d4dc12,inset 0 0 70px #36d4dc0d;animation:pulse 4s ease-in-out infinite}.orbit{position:absolute;width:410px;height:150px;border:1px solid #ff9a3b77;border-radius:50%;transform:rotate(-25deg);animation:orbit 13s linear infinite}.orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--orange);top:20px;left:42px;box-shadow:0 0 22px var(--orange)}.cube{width:190px;height:190px;position:relative;transform-style:preserve-3d;animation:spin 17s linear infinite}.face{position:absolute;width:190px;height:190px;border:2px solid #ffb05b;background:linear-gradient(145deg,#ff8a2433,#182b3a88);box-shadow:inset 0 0 45px #ff8a2420,0 0 24px #ff8a2420;display:grid;place-items:center;font-size:48px;color:#ffc17f;backdrop-filter:blur(4px)}.front{transform:translateZ(95px)}.back{transform:rotateY(180deg) translateZ(95px)}.right{transform:rotateY(90deg) translateZ(95px)}.left{transform:rotateY(-90deg) translateZ(95px)}.top{transform:rotateX(90deg) translateZ(95px)}.bottom{transform:rotateX(-90deg) translateZ(95px)}.stage-label{position:absolute;bottom:12px;color:#8ea0af;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}@keyframes orbit{to{transform:rotate(335deg)}}@keyframes pulse{50%{transform:scale(1.08);opacity:.6}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:5px auto 72px}.stat{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#15212d,#0d141c)}.stat b{font-size:22px;color:var(--orange)}.stat span{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+section{padding:56px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 30px}.kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:900}.section-head h2{font-size:clamp(30px,4vw,44px);margin:10px 0}.section-head p{color:var(--muted);line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#14202b,#0d141b);border:1px solid var(--line);border-radius:18px;padding:25px;min-height:190px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#ff9a3b88}.card .ico{font-size:30px}.card h3{margin:16px 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.market{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.marketbox{border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(145deg,#172532,#0c131b)}.marketbox h3{font-size:24px;margin:0 0 12px}.marketbox p{color:var(--muted);line-height:1.7}.tag{display:inline-block;border:1px solid #3b5264;color:#9edce0;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800}
+.formbox{max-width:760px;margin:auto;border:1px solid var(--line);border-radius:20px;padding:28px;background:linear-gradient(145deg,#14202b,#0b1118)}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:#b8c5d0;font-size:12px;font-weight:800;margin-bottom:7px}input,select,textarea{width:100%;background:#080e14;border:1px solid #344553;color:#fff;border-radius:10px;padding:13px;font:inherit}textarea{min-height:105px;resize:vertical}.full{grid-column:1/-1}.submit{cursor:pointer;width:100%;border:0;background:linear-gradient(135deg,#ffad50,#f06b18);color:#160e08;border-radius:11px;padding:15px;font-weight:950;font-size:15px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact a{color:var(--cyan);font-weight:800}.contact-card{border:1px solid var(--line);background:#111a23;border-radius:16px;padding:23px}footer{border-top:1px solid var(--line);padding:28px 0;color:#8e9ba7;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:52px}.stage{height:330px}.cube{transform:scale(.78);animation:spin 17s linear infinite}.halo{width:260px;height:260px}.orbit{width:320px}.grid{grid-template-columns:1fr 1fr}.market{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:15px}.stat b{font-size:18px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{padding-bottom:25px}h1{letter-spacing:-2px}.stage{height:300px}.formbox{padding:18px}form{grid-template-columns:1fr}.full{grid-column:auto}.contact{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Chattogram Steel Scrap Connect</h1>
-  <p>BUY · SELL · CONNECT</p>
-</header>
-<nav id="nav">
-  <button data-t="list" class="on">বিজ্ঞপ্তি</button>
-  <button data-t="post">বিজ্ঞপ্তি দিন</button>
-  <button data-t="join">সদস্য হোন</button>
-  <button data-t="admin">অ্যাডমিন</button>
-</nav>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">⚙</span><span>CHATTGRAM STEEL<small>SCRAP CONNECT · BANGLADESH</small></span></a>
+<nav class="navlinks"><a href="#marketplace" data-en="Marketplace" data-bn="মার্কেটপ্লেস">Marketplace</a><a href="#services" data-en="Services" data-bn="সেবাসমূহ">Services</a><a href="#rates" data-en="Scrap Rates" data-bn="স্ক্র্যাপ রেট">Scrap Rates</a><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a></nav>
+<button class="lang" id="langBtn">বাংলা</button>
+</div></header>
 <main>
-
-<section id="list" class="sec on">
-  <div class="filters">
-    <input id="q" placeholder="খুঁজুন (স্ক্র্যাপের নাম, এলাকা…)">
-    <select id="ft"><option value="">সব ধরন</option><option value="sell">বিক্রয়</option><option value="buy">ক্রয়</option></select>
-    <button class="btn gray" id="reload">রিফ্রেশ</button>
-  </div>
-  <div id="listings"></div>
-</section>
-
-<section id="post" class="sec">
-  <h2>নতুন বিজ্ঞপ্তি দিন</h2>
-  <p class="meta">অ্যাডমিন অনুমোদন দিলে বিজ্ঞপ্তি সাইটে দেখা যাবে।</p>
-  <form id="postForm">
-    <label>ধরন</label>
-    <select name="type" required><option value="sell">স্ক্র্যাপ বিক্রি করব</option><option value="buy">স্ক্র্যাপ কিনব</option></select>
-    <label>শিরোনাম</label><input name="title" required placeholder="যেমন: ২০ টন এমএস স্ক্র্যাপ">
-    <label>স্ক্র্যাপের ধরন</label><input name="scrap_type" required placeholder="লোহা, স্টিল, শিপ ব্রেকিং…">
-    <div class="two">
-      <div><label>পরিমাণ</label><input name="quantity" type="number" step="any" inputmode="decimal"></div>
-      <div><label>একক</label><select name="unit"><option>ton</option><option>kg</option><option>pcs</option></select></div>
-    </div>
-    <div class="two">
-      <div><label>দাম (টাকা)</label><input name="price" type="number" step="any" inputmode="decimal"></div>
-      <div><label>দামের নোট</label><input name="price_note" placeholder="প্রতি টন / আলোচনা সাপেক্ষ"></div>
-    </div>
-    <label>এলাকা</label><input name="area" placeholder="যেমন: কুমিরা, ফৌজদারহাট">
-    <label>বিবরণ</label><textarea name="description"></textarea>
-    <label>আপনার নাম</label><input name="contact_name" required>
-    <div class="two">
-      <div><label>ফোন</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
-      <div><label>WhatsApp</label><input name="whatsapp" inputmode="tel" placeholder="খালি থাকলে ফোন নম্বর"></div>
-    </div>
-    <label>ছবি (সর্বোচ্চ ৪টি)</label>
-    <input id="imgs" type="file" accept="image/*" multiple>
-    <div class="prev" id="prev"></div>
-    <div id="postMsg" class="msg"></div>
-    <div class="row"><button class="btn" id="postBtn" type="submit">জমা দিন</button></div>
-  </form>
-</section>
-
-<section id="join" class="sec">
-  <h2>Buyer / Supplier নেটওয়ার্কে যোগ দিন</h2>
-  <form id="joinForm">
-    <label>আপনি কে?</label>
-    <select name="role"><option value="buyer">ক্রেতা (Buyer)</option><option value="supplier">সরবরাহকারী (Supplier)</option><option value="both">দুটোই</option></select>
-    <label>নাম</label><input name="name" required>
-    <label>প্রতিষ্ঠান</label><input name="company">
-    <div class="two">
-      <div><label>ফোন</label><input name="phone" required inputmode="tel"></div>
-      <div><label>WhatsApp</label><input name="whatsapp" inputmode="tel"></div>
-    </div>
-    <label>এলাকা</label><input name="area">
-    <label>ঠিকানা</label><input name="address">
-    <div id="joinMsg" class="msg"></div>
-    <div class="row"><button class="btn" type="submit">আবেদন পাঠান</button></div>
-  </form>
-</section>
-
-<section id="admin" class="sec">
-  <div id="loginBox">
-    <h2>অ্যাডমিন লগইন</h2>
-    <form id="loginForm">
-      <label>ইমেইল</label><input name="email" type="email" required autocomplete="username">
-      <label>পাসওয়ার্ড</label><input name="password" type="password" required autocomplete="current-password">
-      <div id="loginMsg" class="msg"></div>
-      <div class="row"><button class="btn" type="submit">লগইন</button></div>
-    </form>
-  </div>
-  <div id="dash" style="display:none">
-    <div class="row" style="justify-content:space-between;margin:0 0 10px"><h2 style="margin:0">ড্যাশবোর্ড</h2><button class="btn gray sm" id="logout">লগআউট</button></div>
-    <div class="tabs2" id="atabs">
-      <button class="btn sm" data-a="listings">বিজ্ঞপ্তি</button>
-      <button class="btn gray sm" data-a="members">সদস্য</button>
-      <button class="btn gray sm" data-a="inquiries">বার্তা</button>
-    </div>
-    <div id="adminList"></div>
-  </div>
-</section>
-
+<div class="wrap hero">
+<div>
+<div class="eyebrow"><i class="dot"></i><span data-en="Chattogram's Steel Scrap Network" data-bn="চট্টগ্রামের স্টিল স্ক্র্যাপ নেটওয়ার্ক">Chattogram's Steel Scrap Network</span></div>
+<h1 data-en="Steel Scrap.<br><span>Connected Smarter.</span>" data-bn="স্টিল স্ক্র্যাপ।<br><span>সংযোগ হোক স্মার্টভাবে।</span>">Steel Scrap.<br><span>Connected Smarter.</span></h1>
+<p class="lead" data-en="A connection platform for steel scrap buyers and suppliers in Chattogram. Share your requirement, discover business opportunities and connect directly through WhatsApp." data-bn="চট্টগ্রামের স্টিল স্ক্র্যাপ ক্রেতা ও সরবরাহকারীদের সংযোগের একটি প্ল্যাটফর্ম। আপনার চাহিদা জানান, ব্যবসার সুযোগ খুঁজুন এবং সরাসরি WhatsApp-এ যোগাযোগ করুন।">A connection platform for steel scrap buyers and suppliers in Chattogram. Share your requirement, discover business opportunities and connect directly through WhatsApp.</p>
+<div class="actions"><a class="btn primary" href="#requirement" data-en="Post a Requirement ↗" data-bn="চাহিদা জানান ↗">Post a Requirement ↗</a><a class="btn secondary" href="https://wa.me/8801835550882" target="_blank" rel="noopener">WhatsApp Us</a></div>
+</div>
+<div class="stage" aria-label="Animated 3D steel cube"><div class="halo"></div><div class="orbit"></div><div class="cube"><div class="face front">⚙</div><div class="face back">♻</div><div class="face right">▦</div><div class="face left">⚒</div><div class="face top">◆</div><div class="face bottom">⬡</div></div><div class="stage-label">Industrial · Reliable · Connected</div></div>
+</div>
+<div class="wrap stats"><div class="stat"><b>BUYERS</b><span data-en="Connect with scrap suppliers" data-bn="স্ক্র্যাপ সরবরাহকারীদের সাথে সংযোগ">Connect with scrap suppliers</span></div><div class="stat"><b>SUPPLIERS</b><span data-en="Reach potential business buyers" data-bn="সম্ভাব্য ব্যবসায়িক ক্রেতাদের কাছে পৌঁছান">Reach potential business buyers</span></div><div class="stat"><b>CHATTOGRAM</b><span data-en="Focused on local industrial trade" data-bn="স্থানীয় শিল্প বাণিজ্যকে কেন্দ্র করে">Focused on local industrial trade</span></div></div>
+<section id="marketplace"><div class="wrap"><div class="section-head"><div class="kicker">CONNECT · TRADE · GROW</div><h2 data-en="A smarter scrap marketplace" data-bn="আরও স্মার্ট স্ক্র্যাপ মার্কেটপ্লেস">A smarter scrap marketplace</h2><p data-en="Bring verified business conversations together. Contact details and commercial terms should always be confirmed directly between parties." data-bn="ব্যবসায়িক যোগাযোগকে এক জায়গায় আনুন। যোগাযোগের তথ্য ও বাণিজ্যিক শর্ত দুই পক্ষের সরাসরি যাচাই করা উচিত।">Bring verified business conversations together. Contact details and commercial terms should always be confirmed directly between parties.</p></div>
+<div class="grid"><article class="card"><div class="ico">🏭</div><h3 data-en="For Buyers" data-bn="ক্রেতাদের জন্য">For Buyers</h3><p data-en="Share your required scrap grade, quantity, delivery location and target terms." data-bn="আপনার প্রয়োজনীয় স্ক্র্যাপ গ্রেড, পরিমাণ, ডেলিভারির স্থান ও শর্ত জানান।">Share your required scrap grade, quantity, delivery location and target terms.</p></article><article class="card"><div class="ico">🚚</div><h3 data-en="For Suppliers" data-bn="সরবরাহকারীদের জন্য">For Suppliers</h3><p data-en="Introduce available material, approximate quantity, location and supply conditions." data-bn="আপনার মজুত মাল, আনুমানিক পরিমাণ, অবস্থান ও সরবরাহের শর্ত জানান।">Introduce available material, approximate quantity, location and supply conditions.</p></article><article class="card"><div class="ico">🤝</div><h3 data-en="Business Connection" data-bn="ব্যবসায়িক সংযোগ">Business Connection</h3><p data-en="Start a direct conversation and independently confirm quality, weight, price and payment." data-bn="সরাসরি আলোচনা শুরু করুন এবং মান, ওজন, দাম ও পেমেন্ট নিজ দায়িত্বে যাচাই করুন।">Start a direct conversation and independently confirm quality, weight, price and payment.</p></article></div></div></section>
+<section id="services"><div class="wrap"><div class="section-head"><div class="kicker">OUR PLATFORM</div><h2 data-en="Built for industrial trade" data-bn="শিল্প বাণিজ্যের জন্য তৈরি">Built for industrial trade</h2></div><div class="grid"><article class="card"><div class="ico">📋</div><h3 data-en="Requirement Form" data-bn="চাহিদার ফর্ম">Requirement Form</h3><p data-en="Send buyer or supplier requirements with one simple form." data-bn="একটি সহজ ফর্মে ক্রেতা বা সরবরাহকারীর চাহিদা পাঠান।">Send buyer or supplier requirements with one simple form.</p></article><article class="card"><div class="ico">🌐</div><h3 data-en="Bangla + English" data-bn="বাংলা + ইংরেজি">Bangla + English</h3><p data-en="Switch between Bangla and English for easier communication." data-bn="সহজ যোগাযোগের জন্য বাংলা ও ইংরেজির মধ্যে পরিবর্তন করুন।">Switch between Bangla and English for easier communication.</p></article><article class="card"><div class="ico">📱</div><h3 data-en="WhatsApp Contact" data-bn="WhatsApp যোগাযোগ">WhatsApp Contact</h3><p data-en="Contact the platform through WhatsApp. This number is not for phone calls." data-bn="WhatsApp-এর মাধ্যমে যোগাযোগ করুন। এই নম্বরটি ফোন কলের জন্য নয়।">Contact the platform through WhatsApp. This number is not for phone calls.</p></article></div></div></section>
+<section id="rates"><div class="wrap market"><div class="marketbox"><span class="tag">MARKET INFORMATION</span><h3 data-en="Daily Scrap Rates" data-bn="দৈনিক স্ক্র্যাপ রেট">Daily Scrap Rates</h3><p data-en="Check an external indicative Chattogram iron scrap price reference. Rates can vary by grade, quality, location and transaction terms. Always confirm the actual mill or yard quote." data-bn="চট্টগ্রামের লোহার স্ক্র্যাপের একটি বাহ্যিক নির্দেশক মূল্যসূত্র দেখুন। গ্রেড, মান, অবস্থান ও লেনদেনের শর্ত অনুযায়ী দাম পরিবর্তিত হয়। প্রকৃত মিল বা ইয়ার্ড রেট সরাসরি নিশ্চিত করুন।">Check an external indicative Chattogram iron scrap price reference. Rates can vary by grade, quality, location and transaction terms. Always confirm the actual mill or yard quote.</p><a class="btn secondary" href="https://getscraprate.com/bd/chittagong/iron-scrap-price" target="_blank" rel="noopener" data-en="View Indicative Rates ↗" data-bn="নির্দেশক রেট দেখুন ↗">View Indicative Rates ↗</a></div><div class="marketbox"><span class="tag">IMPORTANT</span><h3 data-en="No invented live prices" data-bn="যাচাই ছাড়া লাইভ দাম নয়">No invented live prices</h3><p data-en="This website does not currently publish a live verified rate feed. The external page is a reference only, not a confirmed transaction or mill-gate quotation." data-bn="এই ওয়েবসাইটে বর্তমানে যাচাইকৃত লাইভ রেট ফিড নেই। বাহ্যিক পেজটি শুধু তথ্যসূত্র, নিশ্চিত লেনদেন বা মিল-গেট কোটেশন নয়।">This website does not currently publish a live verified rate feed. The external page is a reference only, not a confirmed transaction or mill-gate quotation.</p></div></div></section>
+<section id="requirement"><div class="wrap"><div class="section-head"><div class="kicker">START A CONVERSATION</div><h2 data-en="Submit your requirement" data-bn="আপনার চাহিদা পাঠান">Submit your requirement</h2><p data-en="The form opens WhatsApp with your details ready to send." data-bn="ফর্ম পূরণ করলে আপনার তথ্যসহ WhatsApp খুলবে।">The form opens WhatsApp with your details ready to send.</p></div>
+<div class="formbox"><form id="reqForm">
+<div><label data-en="I am a" data-bn="আমি একজন">I am a</label><select id="role"><option value="Buyer">Buyer / ক্রেতা</option><option value="Supplier">Supplier / সরবরাহকারী</option></select></div>
+<div><label data-en="Your name / business" data-bn="নাম / প্রতিষ্ঠানের নাম">Your name / business</label><input id="name" required placeholder="Name or company"></div>
+<div><label data-en="Scrap grade / type" data-bn="স্ক্র্যাপের গ্রেড / ধরন">Scrap grade / type</label><input id="grade" required placeholder="e.g. MS Scrap, HMS"></div>
+<div><label data-en="Quantity (tons)" data-bn="পরিমাণ (টন)">Quantity (tons)</label><input id="qty" placeholder="e.g. 50"></div>
+<div><label data-en="Location" data-bn="অবস্থান">Location</label><input id="location" placeholder="e.g. Chattogram"></div>
+<div><label data-en="Your WhatsApp number" data-bn="আপনার WhatsApp নম্বর">Your WhatsApp number</label><input id="phone" placeholder="+880..."></div>
+<div class="full"><label data-en="Details / expected terms" data-bn="বিস্তারিত / প্রত্যাশিত শর্ত">Details / expected terms</label><textarea id="details" placeholder="Quality, price expectation, delivery, etc."></textarea></div>
+<div class="full"><button class="submit" type="submit" data-en="Continue to WhatsApp →" data-bn="WhatsApp-এ পাঠান →">Continue to WhatsApp →</button></div>
+</form></div></div></section>
+<section id="contact"><div class="wrap"><div class="section-head"><div class="kicker">GET IN TOUCH</div><h2 data-en="Contact Chattogram Steel Scrap Connect" data-bn="যোগাযোগ করুন">Contact Chattogram Steel Scrap Connect</h2></div><div class="contact"><div class="contact-card"><b>WhatsApp only</b><p><a href="https://wa.me/8801835550882" target="_blank" rel="noopener">+880 1835-550882</a></p><small style="color:#9eacb9">This number is for WhatsApp messages only, not voice calls.</small></div><div class="contact-card"><b>Email</b><p><a href="mailto:mmdrana346@gmail.com">mmdrana346@gmail.com</a></p><small style="color:#9eacb9">Chattogram, Bangladesh</small></div></div></div></section>
 </main>
-
-<div class="modal" id="inqModal"><div class="box">
-  <h2>আগ্রহ জানান</h2>
-  <form id="inqForm">
-    <input type="hidden" name="listing_id">
-    <label>আপনার নাম</label><input name="name" required>
-    <label>ফোন</label><input name="phone" required inputmode="tel">
-    <label>বার্তা</label><textarea name="message"></textarea>
-    <div id="inqMsg" class="msg"></div>
-    <div class="row"><button class="btn" type="submit">পাঠান</button><button class="btn gray" type="button" id="inqClose">বন্ধ</button></div>
-  </form>
-</div></div>
-
-<footer>© Chattogram Steel Scrap Connect</footer>
-
+<footer><div class="wrap foot"><span>© <span id="year"></span> Chattogram Steel Scrap Connect</span><span>Industrial Scrap Network · Chattogram, Bangladesh</span></div></footer>
 <script>
-const SUPABASE_URL="https://rpvwdlmexlnfwabmpfji.supabase.co";
-const SUPABASE_KEY="sb_publishable_qAfkcYvTXs-cfnzufD5vYg_xX7F5dVa";
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const bnum=s=>{let d=String(s||"").replace(/\D/g,"");if(d.startsWith("880"))return d;if(d.startsWith("0"))return "88"+d;return d?"880"+d:""};
-function msg(el,t,ok){el.className="msg "+(ok?"ok":"err");el.textContent=t}
-
-// ট্যাব
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
-  document.querySelectorAll(".sec").forEach(s=>s.classList.remove("on"));$("#"+b.dataset.t).classList.add("on");
-  if(b.dataset.t==="admin")checkAdmin();
-});
-
-// বিজ্ঞপ্তি তালিকা
-async function loadListings(){
-  const box=$("#listings");box.innerHTML='<div class="empty">লোড হচ্ছে…</div>';
-  let q=sb.from("listings").select("*").eq("status","approved").order("created_at",{ascending:false}).limit(100);
-  const t=$("#ft").value;if(t)q=q.eq("type",t);
-  const {data,error}=await q;
-  if(error){box.innerHTML='<div class="empty">লোড করা যায়নি: '+esc(error.message)+'</div>';return}
-  const kw=$("#q").value.trim().toLowerCase();
-  const rows=(data||[]).filter(r=>!kw||[r.title,r.scrap_type,r.area,r.description].join(" ").toLowerCase().includes(kw));
-  if(!rows.length){box.innerHTML='<div class="empty">কোনো বিজ্ঞপ্তি নেই</div>';return}
-  box.innerHTML=rows.map(cardHtml).join("");
-}
-function cardHtml(r){
-  const wa=bnum(r.whatsapp||r.phone);
-  const imgs=(r.images||[]).length?'<div class="imgs">'+r.images.map(u=>'<img loading="lazy" src="'+esc(u)+'" alt="">').join("")+'</div>':"";
-  const price=r.price?Number(r.price).toLocaleString("bn-BD")+" ৳ "+esc(r.price_note||""):esc(r.price_note||"আলোচনা সাপেক্ষ");
-  const qty=r.quantity?Number(r.quantity).toLocaleString("bn-BD")+" "+esc(r.unit||""):"";
-  const text=encodeURIComponent("আসসালামু আলাইকুম, Chattogram Steel Scrap Connect-এ আপনার বিজ্ঞপ্তি দেখলাম: "+r.title);
-  return '<div class="card">'+imgs+'<div class="pad">'+
-   '<span class="badge '+r.type+'">'+(r.type==="sell"?"বিক্রয়":"ক্রয়")+'</span>'+
-   '<h3>'+esc(r.title)+'</h3>'+
-   '<div class="meta">'+esc(r.scrap_type)+(qty?" · "+qty:"")+(r.area?" · "+esc(r.area):"")+'</div>'+
-   '<div style="margin-top:6px;font-weight:600">'+price+'</div>'+
-   (r.description?'<p class="meta" style="margin:8px 0 0">'+esc(r.description)+'</p>':"")+
-   '<div class="row">'+
-   (wa?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+text+'">WhatsApp</a>':"")+
-   (r.phone?'<a class="btn gray" href="tel:'+esc(r.phone)+'">কল</a>':"")+
-   '<button class="btn gray" data-inq="'+r.id+'">আগ্রহ জানান</button></div>'+
-   '</div></div>';
-}
-$("#reload").onclick=loadListings;$("#ft").onchange=loadListings;
-let tm;$("#q").oninput=()=>{clearTimeout(tm);tm=setTimeout(loadListings,300)};
-document.addEventListener("click",e=>{const id=e.target.dataset&&e.target.dataset.inq;if(id){$("#inqForm").listing_id.value=id;$("#inqMsg").className="msg";$("#inqModal").classList.add("on")}});
-$("#inqClose").onclick=()=>$("#inqModal").classList.remove("on");
-$("#inqForm").onsubmit=async e=>{e.preventDefault();const f=e.target;
-  const {error}=await sb.from("inquiries").insert({listing_id:f.listing_id.value,name:f.name.value,phone:f.phone.value,message:f.message.value});
-  if(error)return msg($("#inqMsg"),"পাঠানো যায়নি: "+error.message,false);
-  msg($("#inqMsg"),"পাঠানো হয়েছে। ধন্যবাদ!",true);f.reset();setTimeout(()=>$("#inqModal").classList.remove("on"),1200)};
-
-// ছবি প্রিভিউ ও ছোট করা
-$("#imgs").onchange=e=>{const box=$("#prev");box.innerHTML="";[...e.target.files].slice(0,4).forEach(f=>{const i=document.createElement("img");i.src=URL.createObjectURL(f);box.appendChild(i)})};
-function shrink(file,max=1200){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("ছবি প্রসেস হয়নি")),"image/jpeg",0.8)};img.onerror=()=>rej(new Error("ছবি পড়া যায়নি"));img.src=URL.createObjectURL(file)})}
-
-// বিজ্ঞপ্তি জমা
-$("#postForm").onsubmit=async e=>{e.preventDefault();const f=e.target,m=$("#postMsg"),btn=$("#postBtn");
-  btn.disabled=true;msg(m,"জমা হচ্ছে…",true);
-  try{
-    const urls=[];const files=[...$("#imgs").files].slice(0,4);
-    for(const file of files){const blob=await shrink(file);const path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
-      const {error}=await sb.storage.from("listing-images").upload(path,blob,{contentType:"image/jpeg"});
-      if(error)throw error;urls.push(sb.storage.from("listing-images").getPublicUrl(path).data.publicUrl)}
-    const n=k=>f[k].value===""?null:Number(f[k].value);
-    const row={type:f.type.value,title:f.title.value.trim(),scrap_type:f.scrap_type.value.trim(),quantity:n("quantity"),unit:f.unit.value,price:n("price"),price_note:f.price_note.value||null,area:f.area.value||null,description:f.description.value||null,contact_name:f.contact_name.value.trim(),phone:f.phone.value.trim(),whatsapp:f.whatsapp.value.trim()||null,images:urls,status:"pending"};
-    const {error}=await sb.from("listings").insert(row);if(error)throw error;
-    msg(m,"বিজ্ঞপ্তি জমা হয়েছে। অনুমোদনের পর সাইটে দেখা যাবে।",true);f.reset();$("#prev").innerHTML="";
-  }catch(err){msg(m,"সমস্যা: "+(err.message||err),false)}
-  btn.disabled=false};
-
-// সদস্য আবেদন
-$("#joinForm").onsubmit=async e=>{e.preventDefault();const f=e.target;
-  const {error}=await sb.from("members").insert({role:f.role.value,name:f.name.value.trim(),company:f.company.value||null,phone:f.phone.value.trim(),whatsapp:f.whatsapp.value.trim()||null,area:f.area.value||null,address:f.address.value||null,status:"pending"});
-  if(error)return msg($("#joinMsg"),"সমস্যা: "+error.message,false);
-  msg($("#joinMsg"),"আবেদন জমা হয়েছে। যাচাইয়ের পর যোগাযোগ করা হবে।",true);f.reset()};
-
-// অ্যাডমিন
-let curTab="listings";
-async function checkAdmin(){
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session){$("#loginBox").style.display="";$("#dash").style.display="none";return}
-  const {data}=await sb.from("admins").select("user_id").eq("user_id",session.user.id);
-  if(!data||!data.length){await sb.auth.signOut();$("#loginBox").style.display="";$("#dash").style.display="none";msg($("#loginMsg"),"এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই",false);return}
-  $("#loginBox").style.display="none";$("#dash").style.display="";loadAdmin();
-}
-$("#loginForm").onsubmit=async e=>{e.preventDefault();const f=e.target;
-  const {error}=await sb.auth.signInWithPassword({email:f.email.value,password:f.password.value});
-  if(error)return msg($("#loginMsg"),"লগইন হয়নি: "+error.message,false);
-  f.reset();checkAdmin()};
-$("#logout").onclick=async()=>{await sb.auth.signOut();checkAdmin()};
-document.querySelectorAll("#atabs button").forEach(b=>b.onclick=()=>{curTab=b.dataset.a;document.querySelectorAll("#atabs button").forEach(x=>x.className="btn gray sm");b.className="btn sm";loadAdmin()});
-
-async function loadAdmin(){
-  const box=$("#adminList");box.innerHTML='<div class="empty">লোড হচ্ছে…</div>';
-  const {data,error}=await sb.from(curTab).select("*").order("created_at",{ascending:false}).limit(200);
-  if(error){box.innerHTML='<div class="empty">'+esc(error.message)+'</div>';return}
-  if(!data.length){box.innerHTML='<div class="empty">কিছু নেই</div>';return}
-  box.innerHTML=data.map(r=>{
-    if(curTab==="listings")return '<div class="card"><div class="pad"><span class="badge '+r.status+'">'+r.status+'</span> <span class="badge '+r.type+'">'+r.type+'</span><h3>'+esc(r.title)+'</h3><div class="meta">'+esc(r.scrap_type)+' · '+esc(r.area||"")+' · '+esc(r.contact_name||"")+' · '+esc(r.phone||"")+'</div>'+((r.images||[]).length?'<div class="prev">'+r.images.map(u=>'<img src="'+esc(u)+'">').join("")+'</div>':"")+'<div class="row"><button class="btn sm" data-act="approved" data-id="'+r.id+'">অনুমোদন</button><button class="btn gray sm" data-act="rejected" data-id="'+r.id+'">বাতিল</button><button class="btn gray sm" data-act="sold" data-id="'+r.id+'">বিক্রিত</button><button class="btn red sm" data-del="'+r.id+'">মুছুন</button></div></div></div>';
-    if(curTab==="members")return '<div class="card"><div class="pad"><span class="badge '+r.status+'">'+r.status+'</span> <span class="badge sell">'+esc(r.role)+'</span><h3>'+esc(r.name)+(r.company?" — "+esc(r.company):"")+'</h3><div class="meta">'+esc(r.phone)+' · '+esc(r.area||"")+'</div><div class="row"><button class="btn sm" data-act="approved" data-id="'+r.id+'">অনুমোদন</button><button class="btn gray sm" data-act="rejected" data-id="'+r.id+'">বাতিল</button><button class="btn red sm" data-del="'+r.id+'">মুছুন</button></div></div></div>';
-    return '<div class="card"><div class="pad"><h3>'+esc(r.name)+' · '+esc(r.phone)+'</h3><div class="meta">'+esc(r.message||"")+'</div><div class="meta">'+new Date(r.created_at).toLocaleString("bn-BD")+'</div><div class="row"><a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/'+bnum(r.phone)+'">WhatsApp</a><button class="btn red sm" data-del="'+r.id+'">মুছুন</button></div></div></div>';
-  }).join("");
-}
-$("#adminList").onclick=async e=>{const t=e.target;
-  if(t.dataset.act){const {error}=await sb.from(curTab).update({status:t.dataset.act}).eq("id",t.dataset.id);if(error)alert(error.message);loadAdmin()}
-  if(t.dataset.del&&confirm("সত্যিই মুছবেন?")){const {error}=await sb.from(curTab).delete().eq("id",t.dataset.del);if(error)alert(error.message);loadAdmin()}};
-
-loadListings();
+let lang='en';const btn=document.getElementById('langBtn');
+btn.addEventListener('click',()=>{lang=lang==='en'?'bn':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});btn.textContent=lang==='en'?'বাংলা':'English'});
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('reqForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const msg=`Chattogram Steel Scrap Connect enquiry\nType: ${v('role')}\nName/Business: ${v('name')}\nScrap grade: ${v('grade')}\nQuantity: ${v('qty')} tons\nLocation: ${v('location')}\nWhatsApp: ${v('phone')}\nDetails: ${v('details')}`;window.open('https://wa.me/8801835550882?text='+encodeURIComponent(msg),'_blank','noopener')});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
-</body>
-</html>
+</body></html>
