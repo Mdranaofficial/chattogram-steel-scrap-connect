@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Chattogram Steel Scrap Connect cargo ship logo">
+<defs>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#50e3a4"/><stop offset="1" stop-color="#07965e"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7fa"/><stop offset="1" stop-color="#8796a5"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#58d9ef"/><stop offset="1" stop-color="#0874b9"/></linearGradient>
+</defs>
+<path d="M17 72c7-26 28-43 54-43 19 0 35 9 45 23l-9 6 27 4-8-26-6 10C107 28 90 18 70 18 37 18 10 41 4 72z" fill="url(#green)"/>
+<path d="M23 73h115l-15 22H43z" fill="#123b59" stroke="#b7d6e7" stroke-width="2"/>
+<path d="M45 46h18v22H45z" fill="#f47b32"/><path d="M65 38h18v30H65z" fill="#1679bd"/><path d="M85 43h18v25H85z" fill="#ef6c37"/><path d="M105 49h17v19h-17z" fill="#238cba"/>
+<path d="M53 34h48v5H53z" fill="url(#steel)"/><path d="M57 28h34v6H57z" fill="#dce8ef"/><path d="M72 20h4v9h-4z" fill="#dce8ef"/>
+<path d="M9 98c17-8 32-8 49 0s32 8 49 0 32-8 45 0" fill="none" stroke="url(#sea)" stroke-width="5" stroke-linecap="round"/>
+<path d="M35 82l7-10 7 10" fill="none" stroke="#f4f7fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
