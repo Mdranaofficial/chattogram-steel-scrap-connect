@@ -36,5 +36,5 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBt
 $('rateForm').addEventListener('submit',async e=>{e.preventDefault();$('saveRateBtn').disabled=true;status('rateStatus','Saving…');try{const {data:sessionData}=await db.auth.getSession();if(sessionData.session?.user.id!==ADMIN_UID)throw new Error('Admin session required.');const payload={grade:$('grade').value.trim(),rate_bdt_per_kg:Number($('rate').value),source:$('source').value.trim()||null,effective_date:$('effectiveDate').value||new Date().toISOString().slice(0,10),updated_by:ADMIN_UID,updated_at:new Date().toISOString()};const {error}=await db.from('scrap_rates').upsert(payload,{onConflict:'grade'});if(error)throw error;status('rateStatus','Rate saved. Public page will show the updated rate.');e.target.reset();await refresh();}catch(err){status('rateStatus','Save failed: '+err.message);}finally{$('saveRateBtn').disabled=false;}});
 $('refreshBtn').addEventListener('click',refresh);$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');});
 db.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session);});
-db.auth.onAuthStateChange((_event,session)=>{if(session&&session.user.id===ADMIN_UID)showDashboard(session);});
+
 </script></body></html>
