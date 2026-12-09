@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Chattogram Steel Scrap Connect</title>
+<style>
+:root{color-scheme:dark;--bg:#080c11;--panel:#111923;--line:#263443;--muted:#9eacb9;--white:#f4f7fa;--orange:#ff8a24;--green:#35d39a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}.wrap{width:min(1100px,94%);margin:36px auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}h1,h2{margin-top:0}h1{color:var(--orange)}label{display:block;color:var(--muted);margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border-radius:9px;border:1px solid #40505e;background:#080c11;color:white}button{background:var(--orange);color:#111;font-weight:800;border:0;border-radius:9px;padding:12px 18px;margin-top:14px;cursor:pointer}button.secondary{background:#263443;color:white}button:disabled{opacity:.5}small,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--orange)}.status{padding:10px 0;color:var(--green)}.hidden{display:none}.lead{white-space:pre-wrap;max-width:400px}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{margin:18px auto}.panel{padding:16px}}
+</style></head>
+<body><main class="wrap">
+<h1>Chattogram Steel Scrap Connect</h1><p class="muted">Private administrator dashboard. Do not share this page or your login.</p>
+<section class="panel" id="loginPanel"><h2>Admin sign in</h2><form id="loginForm"><label>Email</label><input id="email" type="email" value="mmdrana346@gmail.com" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><button id="loginBtn">Sign in</button></form><p id="loginStatus" class="status" role="status"></p></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="grid"><div><h2>Market rates</h2><p class="muted">These rates are public on the website. Use an indicative price and identify its source.</p></div><div style="text-align:right"><button class="secondary" id="refreshBtn">Refresh data</button> <button class="secondary" id="logoutBtn">Sign out</button></div></div>
+<form id="rateForm"><div class="grid"><div><label>Scrap grade</label><input id="grade" required placeholder="e.g. HMS 1"></div><div><label>Rate (BDT per kg)</label><input id="rate" type="number" min="0" step="0.01" required></div><div><label>Source</label><input id="source" placeholder="Source / market reference"></div><div><label>Effective date</label><input id="effectiveDate" type="date"></div></div><button id="saveRateBtn">Save / update rate</button><p id="rateStatus" class="status" role="status"></p></form>
+<div class="tablewrap"><table><thead><tr><th>Grade</th><th>BDT/kg</th><th>Effective date</th><th>Source</th></tr></thead><tbody id="ratesBody"></tbody></table></div></div>
+<div class="panel"><h2>Private buyer / supplier enquiries</h2><p class="muted">Only the authenticated administrator can read these records.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Name / business</th><th>Grade</th><th>Quantity (tons)</th><th>Location</th><th>Phone</th><th>Details</th></tr></thead><tbody id="leadsBody"></tbody></table></div><p id="leadsStatus" class="status" role="status"></p></div>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://rpvwdlmexlnfwabmpfji.supabase.co';
+const SUPABASE_KEY='sb_publishable_qAfkcYvTXs-cfnzufD5vYg_xX7F5dVa';
+const ADMIN_UID='eaa9ad2c-580f-41d9-b1c1-5f3458c3737a';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(id,msg){$(id).textContent=msg;}
+async function showDashboard(session){if(!session||session.user.id!==ADMIN_UID){await db.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');status('loginStatus','This account is not authorized as the administrator.');return;}
+$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');await refresh();}
+async function refresh(){status('rateStatus','Loading rates…');status('leadsStatus','Loading private enquiries…');
+const [r,l]=await Promise.all([db.from('scrap_rates').select('grade,rate_bdt_per_kg,effective_date,source').order('grade'),db.from('private_leads').select('id,created_at,role,business_name,scrap_grade,quantity_tons,location,contact_phone,details').order('created_at',{ascending:false}).limit(500)]);
+if(r.error)status('rateStatus','Could not load rates: '+r.error.message);else{$('ratesBody').innerHTML=(r.data||[]).map(x=>'<tr><td>'+esc(x.grade)+'</td><td>৳'+Number(x.rate_bdt_per_kg).toFixed(2)+'</td><td>'+esc(x.effective_date)+'</td><td>'+esc(x.source)+'</td></tr>').join('');status('rateStatus',(r.data||[]).length+' rate(s) loaded.');}
+if(l.error){$('leadsBody').innerHTML='';status('leadsStatus','Could not load enquiries: '+l.error.message);}else{$('leadsBody').innerHTML=(l.data||[]).map(x=>'<tr><td>'+esc(new Date(x.created_at).toLocaleString())+'</td><td>'+esc(x.role)+'</td><td>'+esc(x.business_name)+'</td><td>'+esc(x.scrap_grade)+'</td><td>'+esc(x.quantity_tons)+'</td><td>'+esc(x.location)+'</td><td>'+esc(x.contact_phone)+'</td><td class="lead">'+esc(x.details)+'</td></tr>').join('');status('leadsStatus',(l.data||[]).length+' private enquiry record(s) loaded.');}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;status('loginStatus','Signing in…');try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await showDashboard(data.session);}catch(err){status('loginStatus','Sign in failed: '+err.message);}finally{$('loginBtn').disabled=false;}});
+$('rateForm').addEventListener('submit',async e=>{e.preventDefault();$('saveRateBtn').disabled=true;status('rateStatus','Saving…');try{const {data:sessionData}=await db.auth.getSession();if(sessionData.session?.user.id!==ADMIN_UID)throw new Error('Admin session required.');const payload={grade:$('grade').value.trim(),rate_bdt_per_kg:Number($('rate').value),source:$('source').value.trim()||null,effective_date:$('effectiveDate').value||new Date().toISOString().slice(0,10),updated_by:ADMIN_UID,updated_at:new Date().toISOString()};const {error}=await db.from('scrap_rates').upsert(payload,{onConflict:'grade'});if(error)throw error;status('rateStatus','Rate saved. Public page will show the updated rate.');e.target.reset();await refresh();}catch(err){status('rateStatus','Save failed: '+err.message);}finally{$('saveRateBtn').disabled=false;}});
+$('refreshBtn').addEventListener('click',refresh);$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');});
+db.auth.getSession().then(({data})=>{if(data.session)showDashboard(data.session);});
+db.auth.onAuthStateChange((_event,session)=>{if(session&&session.user.id===ADMIN_UID)showDashboard(session);});
+</script></body></html>
