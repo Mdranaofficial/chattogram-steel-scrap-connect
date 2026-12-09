@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://rpvwdlmexlnfwabmpfji.supabase.co wss://rpvwdlmexlnfwabmpfji.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Admin | Chattogram Steel Scrap Connect</title>
 <style>
 :root{color-scheme:dark;--bg:#080c11;--panel:#111923;--line:#263443;--muted:#9eacb9;--white:#f4f7fa;--orange:#ff8a24;--green:#35d39a}
@@ -10,7 +12,7 @@
 </style></head>
 <body><main class="wrap">
 <h1>Chattogram Steel Scrap Connect</h1><p class="muted">Private administrator dashboard. Do not share this page or your login.</p>
-<section class="panel" id="loginPanel"><h2>Admin sign in</h2><form id="loginForm"><label>Email</label><input id="email" type="email" value="mmdrana346@gmail.com" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><button id="loginBtn">Sign in</button></form><p id="loginStatus" class="status" role="status"></p></section>
+<section class="panel" id="loginPanel"><h2>Admin sign in</h2><form id="loginForm"><label>Email</label><input id="email" type="email" value="mmdrana346@gmail.com" required maxlength="254" autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><button id="loginBtn">Sign in</button></form><p id="loginStatus" class="status" role="status"></p></section>
 <section id="dashboard" class="hidden">
 <div class="panel"><div class="grid"><div><h2>Market rates</h2><p class="muted">These rates are public on the website. Use an indicative price and identify its source.</p></div><div style="text-align:right"><button class="secondary" id="refreshBtn">Refresh data</button> <button class="secondary" id="logoutBtn">Sign out</button></div></div>
 <form id="rateForm"><div class="grid"><div><label>Scrap grade</label><input id="grade" required placeholder="e.g. HMS 1"></div><div><label>Rate (BDT per kg)</label><input id="rate" type="number" min="0" step="0.01" required></div><div><label>Source</label><input id="source" placeholder="Source / market reference"></div><div><label>Effective date</label><input id="effectiveDate" type="date"></div></div><button id="saveRateBtn">Save / update rate</button><p id="rateStatus" class="status" role="status"></p></form>
