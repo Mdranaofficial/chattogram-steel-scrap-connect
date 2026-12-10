@@ -24,7 +24,7 @@
 const SUPABASE_URL='https://rpvwdlmexlnfwabmpfji.supabase.co';
 const SUPABASE_KEY='sb_publishable_qAfkcYvTXs-cfnzufD5vYg_xX7F5dVa';
 const ADMIN_UID='eaa9ad2c-580f-41d9-b1c1-5f3458c3737a';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage:window.sessionStorage}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storage:window.sessionStorage}});
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function status(id,msg){$(id).textContent=msg;}
