@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /reset-password.html
+
+Sitemap: https://mdranaofficial.github.io/chattogram-steel-scrap-connect/sitemap.xml
